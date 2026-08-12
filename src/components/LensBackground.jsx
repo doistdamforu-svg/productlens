@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
-// Interactive 3D magnifying lens behind the UI.
+// Interactive 3D magnifying lens — a LANDING-PAGE-ONLY brand moment.
+//
+// Deliberately absent from the /app workspace: that surface is a data
+// instrument, and a moving 3D scene behind dense analytics competes with
+// the numbers for attention. The lens sells the product; the workspace
+// does the work.
+//
 // - the lens rides a spiral orbit around centre while spinning on its axis,
 //   banking into the direction of travel like something caught in a gust
 // - flicking the cursor throws extra momentum into both spin and orbit
@@ -35,12 +41,8 @@ export default function LensBackground() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  // dim the scene under the dense app workspace, full strength on the landing page
   useEffect(() => {
-    if (canvasRef.current) canvasRef.current.style.opacity = inApp ? '0.4' : '1'
-  }, [inApp])
-
-  useEffect(() => {
+    if (inApp) return // workspace runs without the 3D scene entirely
     const canvas = canvasRef.current
     if (!canvas) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -384,7 +386,10 @@ export default function LensBackground() {
       pmrem.dispose()
       renderer.dispose()
     }
-  }, [])
+  }, [inApp])
+
+  // entering the workspace tears the scene down and frees the GPU context
+  if (inApp) return null
 
   return <canvas ref={canvasRef} className="lens-bg" aria-hidden="true" />
 }

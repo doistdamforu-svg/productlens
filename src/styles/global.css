@@ -402,7 +402,36 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
 }
 
 /* ============ app shell ============ */
-.app-shell { display: flex; min-height: 100vh; }
+
+/* The workspace is a data instrument, not a showcase. Surfaces here are
+   near-opaque and the backdrop is nearly flat, so charts and numbers carry
+   the contrast instead of competing with the chrome. The heavy frosted
+   treatment stays on the landing page, where it's brand. */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  --glass: rgba(255, 255, 255, 0.88);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --glass-inner: rgba(11, 11, 11, 0.022);
+  --glass-border: rgba(11, 11, 11, 0.1);
+  background:
+    radial-gradient(900px 620px at 12% 0%, rgba(42, 120, 214, 0.045), transparent 62%),
+    var(--page);
+}
+
+:root[data-theme="dark"] .app-shell {
+  --glass: rgba(26, 26, 25, 0.9);
+  --glass-strong: rgba(22, 22, 21, 0.95);
+  --glass-inner: rgba(255, 255, 255, 0.032);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(900px 620px at 12% 0%, rgba(57, 135, 229, 0.06), transparent 62%),
+    var(--page);
+}
+
+/* lighter blur in the workspace — there's no 3D scene behind it to diffuse */
+.app-shell .card { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.app-shell .topbar { background: color-mix(in srgb, var(--page) 88%, transparent); }
 
 .sidebar {
   width: var(--sidebar-w);
